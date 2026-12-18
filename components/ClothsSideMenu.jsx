@@ -14,7 +14,7 @@ function ClothsSideMenu() {
     const fetchCloths = async () => {
       try {
         setLoading(true);
-        const response = await axios.get(import.meta.env.VITE_BACKEND_URL+"/api/gemini/generated-cloths");
+        const response = await axios.get((import.meta.env.VITE_BACKEND_URL || "")+"/api/gemini/generated-cloths");
         if (response.data.success) setCloths(response.data.cloths);
         else setError("Failed to fetch images");
       } catch (err) {
@@ -46,7 +46,7 @@ Output must contain ONLY the clothing item.
     setGenerating(true);
 
     const response = await axios.post(
-      import.meta.env.VITE_BACKEND_URL + "/api/gemini/generate-cloth", // Ensure this endpoint is correct
+      (import.meta.env.VITE_BACKEND_URL || "") + "/api/gemini/generate-cloth", // Ensure this endpoint is correct
       { prompt: fullPrompt }
     );
 

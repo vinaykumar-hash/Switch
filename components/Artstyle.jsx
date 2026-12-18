@@ -15,7 +15,7 @@ function Artstyle({ isMobile = false }) {
       setLoading(true);
       setError(null);
       try {
-        const res = await axios.get(import.meta.env.VITE_BACKEND_URL + `/api/gemini/artstyles`);
+        const res = await axios.get((import.meta.env.VITE_BACKEND_URL || "") + `/api/gemini/artstyles`);
         setStyles(res.data.styles || []);
       } catch (err) {
         console.error("Error fetching artstyles:", err);
@@ -34,7 +34,7 @@ function Artstyle({ isMobile = false }) {
       localStorage.setItem("selectedArtstyle", name);
 
       const res = await axios.get(
-        import.meta.env.VITE_BACKEND_URL + `/api/gemini/artstyles/${encodeURIComponent(name)}`
+        (import.meta.env.VITE_BACKEND_URL || "") + `/api/gemini/artstyles/${encodeURIComponent(name)}`
       );
 
       const prompt = res.data.prompt;

@@ -56,7 +56,9 @@ Create a `.env` file in the **project root** and add:
 VITE_SUPABASE_URL="https://your-supabase-url.supabase.co"
 VITE_PROJECT_ID="your-project-id"
 VITE_SUPABASE_KEY="your-supabase-anon-key"
-VITE_BACKEND_URL="https://your-backend-url.onrender.com"
+# Leave empty when frontend and API are deployed together on Vercel.
+# Set to http://localhost:5000 only when running the API separately locally.
+VITE_BACKEND_URL=""
 ```
 
 ---
@@ -97,6 +99,34 @@ npm run dev
 Both servers should now be running locally — typically:  
 - Frontend → `http://localhost:5173`  
 - Backend → `http://localhost:5000`
+
+## Deploy frontend and backend as one Vercel project
+
+This repository includes `vercel.json` and `api/index.js`, so Vercel builds the
+Vite application into `dist` and serves the Express API as a serverless
+function from the same deployment. All `/api/*` requests are routed to Express;
+the remaining requests serve the React application.
+
+For local development, the API listener now lives in `api/src/server.js`; the
+existing `npm run dev` command in `api` still starts it normally.
+
+1. Import this repository as **one** Vercel project. Keep the project Root
+   Directory set to the repository root (do not select `api`).
+2. Vercel reads the included build, install, output, and routing configuration.
+   No custom build settings are required.
+3. Add these environment variables to the Vercel project for Production,
+   Preview, and Development as appropriate:
+   `GEMINI_API_KEY`, `VITE_SUPABASE_URL`, `VITE_SUPABASE_KEY`,
+   `SUPABASE_SERVICE_KEY`, `UPSTASH_REDIS_REST_URL`, and
+   `UPSTASH_REDIS_REST_TOKEN`.
+   If you use a custom frontend domain other than `switchstyle.app`, also set
+   `ALLOWED_ORIGINS` to that HTTPS origin (or a comma-separated list of allowed
+   origins). Vercel's own deployment URL is allowed automatically.
+4. Leave `VITE_BACKEND_URL` unset (or set it to an empty value). The frontend
+   then calls its own `/api/...` routes, avoiding a second deployment and CORS.
+
+`SUPABASE_SERVICE_KEY` and `GEMINI_API_KEY` are server-only values. Do not name
+them with a `VITE_` prefix or expose them in the frontend environment.
 
 ---
 

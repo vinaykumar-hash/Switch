@@ -20,7 +20,7 @@ function MyGenerations({ show, onClose, userID }) {
       try {
         setLoading(true);
         const response = await axios.get(
-          import.meta.env.VITE_BACKEND_URL + `/api/gemini/generated-images/${userID}`
+          (import.meta.env.VITE_BACKEND_URL || "") + `/api/gemini/generated-images/${userID}`
         );
 
         if (response.data.success) {
@@ -49,7 +49,7 @@ function MyGenerations({ show, onClose, userID }) {
 
   const handleDelete = async (id) => {
     try {
-      const response = await axios.delete(import.meta.env.VITE_BACKEND_URL + `/api/gemini/generated-images/${id}`, {
+      const response = await axios.delete((import.meta.env.VITE_BACKEND_URL || "") + `/api/gemini/generated-images/${id}`, {
         data: { profileId: userID } // Send profileId for cache invalidation
       });
 

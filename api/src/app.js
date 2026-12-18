@@ -10,15 +10,17 @@ dotenv.config();
 import cors from 'cors';
 const app = express();
 app.use(express.json());
-const allowedOrigins = [
+const allowedOrigins = new Set([
   "http://localhost:5173",
   "https://nanoapp.onrender.com",
   "https://switchstyle.app",
-  "https://nanofashion-beta.vercel.app"
-];
+  "https://nanofashion-beta.vercel.app",
+  process.env.VERCEL_URL && `https://${process.env.VERCEL_URL}`,
+  ...((process.env.ALLOWED_ORIGINS || "").split(",").map((origin) => origin.trim()))
+].filter(Boolean));
 app.use(cors({
   origin: function (origin, callback) {
-    if (!origin || allowedOrigins.includes(origin)) {
+    if (!origin || allowedOrigins.has(origin)) {
       callback(null, true);
     } else {
       callback(new Error("Not allowed by CORS"));
@@ -34,9 +36,4 @@ app.use("/api/gemini", clothGeneratorRoutes);
 app.use("/api/gemini", myGenerationsRoutes);
 app.use("/api/gemini", promptOptimizerRoutes);
 app.use("/api/gemini", artStyleRoutes);
-const PORT = process.env.PORT || 5000;
-if (process.env.NODE_ENV !== 'production') {
-  app.listen(PORT, () => console.log(`🚀 Server running on port ${PORT}`));
-}
-
 export default app;

@@ -76,7 +76,7 @@ const Main = ({ userID }) => {
     try {
       const formData = new FormData();
       formData.append("image", file);
-      const response = await axios.post(import.meta.env.VITE_BACKEND_URL + "/api/temp/upload-avatar", formData, {
+      const response = await axios.post((import.meta.env.VITE_BACKEND_URL || "") + "/api/temp/upload-avatar", formData, {
         headers: { "Content-Type": "multipart/form-data" },
       });
       if (response.data?.url) {
@@ -138,7 +138,7 @@ const Main = ({ userID }) => {
       };
 
       const response = await axios.post(
-        import.meta.env.VITE_BACKEND_URL + "/api/gemini/edit-image",
+        (import.meta.env.VITE_BACKEND_URL || "") + "/api/gemini/edit-image",
         body
       );
 
@@ -158,7 +158,7 @@ const Main = ({ userID }) => {
 
   const handleEnhance = async () => {
     try {
-      const response = await axios.post(import.meta.env.VITE_BACKEND_URL + "/api/gemini/optimize-prompt", { prompt });
+      const response = await axios.post((import.meta.env.VITE_BACKEND_URL || "") + "/api/gemini/optimize-prompt", { prompt });
       if (response.data?.optimized_prompt) {
         const enhanced = response.data.optimized_prompt;
         const confirmReplace = window.confirm(
