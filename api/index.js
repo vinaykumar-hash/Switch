@@ -1,5 +1,5 @@
-// Vercel serverless-function entry point. The Express application itself stays
-// in src/app.js so local development can continue to use `npm run dev` in api.
-import app from "./src/app.js";
+// Keep this directory to a single file: Vercel treats every supported file in
+// api/ as a serverless function. The Express implementation lives in server/.
+import app from "../server/app.js";
 
 export default app;

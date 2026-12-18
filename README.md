@@ -39,13 +39,13 @@ npm install
 
 ### 3. Install Backend Dependencies
 ```bash
-cd api
+cd server
 npm install
 ```
 
 ### 4. Environment Variables Setup
 
-You’ll need **two `.env` files** — one in the **root** for the frontend and one in the **api** directory for the backend.
+You’ll need **two `.env` files** — one in the **root** for the frontend and one in the **server** directory for the backend.
 
 ---
 
@@ -63,8 +63,8 @@ VITE_BACKEND_URL=""
 
 ---
 
-####  Backend `/api/.env`
-Create a `.env` file in the **api** folder and add:
+####  Backend `/server/.env`
+Create a `.env` file in the **server** folder and add:
 
 ```env
 PORT=5000
@@ -92,7 +92,7 @@ npm run dev
 
 #### Backend
 ```bash
-cd api
+cd server
 npm run dev
 ```
 
@@ -103,12 +103,14 @@ Both servers should now be running locally — typically:
 ## Deploy frontend and backend as one Vercel project
 
 This repository includes `vercel.json` and `api/index.js`, so Vercel builds the
-Vite application into `dist` and serves the Express API as a serverless
-function from the same deployment. All `/api/*` requests are routed to Express;
-the remaining requests serve the React application.
+Vite application into `dist` and serves the Express API as one serverless
+function from the same deployment. The Express implementation is in `server/`;
+only the single Vercel entry point is kept in `api/`. All `/api/*` requests are
+routed to Express; the remaining requests serve the React application.
 
-For local development, the API listener now lives in `api/src/server.js`; the
-existing `npm run dev` command in `api` still starts it normally.
+For local development, the API listener is `server/server.js`. Run
+`node server/server.js` from the repository root, or use `npm run dev` inside
+the `server` directory.
 
 1. Import this repository as **one** Vercel project. Keep the project Root
    Directory set to the repository root (do not select `api`).
